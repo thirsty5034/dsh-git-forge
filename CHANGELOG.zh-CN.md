@@ -2,6 +2,11 @@
 
 [English](./CHANGELOG.md) | [简体中文](./CHANGELOG.zh-CN.md)
 
+## 0.1.10 — 2026-12-13
+
+### 修复
+- **升级 DSH 0.3 后侧栏页签报 `{"ok":false,"error":"forbidden"}`。** DSH 0.3 删除了 `connection.requestRejection`，围栏于是回退到 `ctx.webRuntime.trustedHosts`——该服务在 DSH 0.2 就已删除——而裸读未 `inject` 的服务会被 cordis 拒绝；信任主机列表因此永远为空，经反向代理进来的请求全部被拒。现在准入委托给 `connection.admit`（官方指定替代品），把 `{ rejection }` 映射为 401/403/503。API 路由显式声明 `auth: 'anonymous'`（DSH 0.3 的路由默认是 `required`）并保留自己的围栏，与 dsh-ssh-tunnel 保持一致。`admit` 会以调用方作用域读取 `connection.authentication`，因此 `inject` 现在同时声明该服务。
+
 ## 0.1.9 — 2026-11-16
 
 ### 修复

@@ -16,6 +16,7 @@ DeepSeek Harness **社区插件**：在 [dsh-better-sidebar](https://github.com/
 
 ## 环境要求
 
+- DSH **0.2.2-rc.5+ / 0.3.0+**（HTTP 准入委托给 `ctx.connection.admit`；0.3 已删除 `requestRejection`，且 `inject` 必须声明 `connection.authentication`）  
 - 已安装 **dsh-better-sidebar**（≥ 0.12）的 web profile  
 - Node.js 18+
 

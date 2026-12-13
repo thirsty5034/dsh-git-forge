@@ -2,6 +2,11 @@
 
 [English](./CHANGELOG.md) | [简体中文](./CHANGELOG.zh-CN.md)
 
+## 0.1.10 — 2026-12-13
+
+### Fixed
+- **Sidebar tab returned `{"ok":false,"error":"forbidden"}` after upgrading DSH to 0.3.** DSH 0.3 removed `connection.requestRejection`, so the fence fell through to `ctx.webRuntime.trustedHosts` — a service deleted in DSH 0.2 — and a bare service read that cordis refuses without `inject`; the trusted-host list was therefore always empty and every request through the reverse proxy was rejected. Admission now delegates to `connection.admit`, the documented replacement, and maps `{ rejection }` to 401/403/503. The API route declares `auth: 'anonymous'` explicitly (DSH 0.3 defaults routes to `required`) and keeps its own fence, matching dsh-ssh-tunnel. `admit` reads `connection.authentication` through the caller's scope, so `inject` now lists that service too.
+
 ## 0.1.9 — 2026-11-16
 
 ### Fixed
@@ -75,4 +80,3 @@
 - Host `tools.guard` for unauthorized `git push` / `git remote add|set-url`  
 - Model tool `GitForge`  
 - UI aligned with dsh-ssh-tunnel  
-

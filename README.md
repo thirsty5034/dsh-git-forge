@@ -16,6 +16,7 @@ SSH remotes and system `gh auth` still use local SSH/`gh`. HTTPS under **DSH age
 
 ## Requirements
 
+- DSH **0.2.2-rc.5+ / 0.3.0+** (HTTP admission delegates to `ctx.connection.admit`; DSH 0.3 removed `requestRejection`, and `inject` must list `connection.authentication`)  
 - DSH web profile with **dsh-better-sidebar** (≥ 0.12)  
 - Node.js 18+
 
