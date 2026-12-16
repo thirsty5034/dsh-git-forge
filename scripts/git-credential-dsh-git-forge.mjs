@@ -13,7 +13,7 @@
  *
  * Never log password/token. Optional DSH_GIT_FORGE_HELPER_DEBUG=1 enables non-secret stderr.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve as pathResolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -178,6 +178,16 @@ async function main() {
 
 const selfPath = fileURLToPath(import.meta.url)
 const entryPath = process.argv[1] ? pathResolve(process.argv[1]) : ''
-if (entryPath && selfPath === entryPath) {
+// `link:` installs expose the helper through a symlink in the profile's
+// node_modules, while Node realpaths the module when it loads. Compare real
+// paths so the entry check still fires when git uses the symlinked path.
+const sameEntry = (a, b) => {
+  try {
+    return realpathSync(a) === realpathSync(b)
+  } catch {
+    return a === b
+  }
+}
+if (entryPath && sameEntry(selfPath, entryPath)) {
   main()
 }
